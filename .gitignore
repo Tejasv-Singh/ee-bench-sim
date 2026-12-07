@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Secrets (the API key lives only in the user environment, never in files)
+.env
+.env.*
+
+# Local-only files
+EMAIL_DRAFT.md
+runs/daily.log

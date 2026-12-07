@@ -1,0 +1,10 @@
+[project]
+name = "ee-bench-sim"
+version = "0.1.0"
+description = "Simulated-instrument benchmark for power-systems measurement tasks"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pint", "pydantic", "openai", "pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
