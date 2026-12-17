@@ -34,6 +34,9 @@ $code = $LASTEXITCODE
 # Rebuild the report from whatever is logged so far (reads local files only).
 & $Python scripts\report.py 2>&1 | ForEach-Object { "$_" } | Out-File -FilePath $Log -Append -Encoding utf8
 
+# Back the results up to GitHub (commits only results.jsonl and REPORT.md; never prompts).
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'push_results.ps1') -Log $Log
+
 if ($output -match '^0 episodes to run') {
     'All episodes done; disabling the scheduled task.' | Out-File -FilePath $Log -Append -Encoding utf8
     Disable-ScheduledTask -TaskName $TaskName | Out-Null
