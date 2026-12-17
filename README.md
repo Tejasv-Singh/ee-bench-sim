@@ -15,7 +15,7 @@ voltage used as phase voltage, or an impedance referred with the turns ratio ins
 ```powershell
 pip install -r requirements.txt
 python -m pytest
-python -m eebench.harness.run --models nvidia/nemotron-3-ultra-550b-a55b:free google/gemma-4-31b-it:free
+python -m eebench.harness.run --models nvidia/nemotron-3-ultra-550b-a55b:free nvidia/nemotron-3.5-lightning:free
 ```
 
 Then `python scripts/report.py` rebuilds `REPORT.md` from the logs in `runs/`.

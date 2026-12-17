@@ -8,7 +8,7 @@ $Python = (Get-Command python -ErrorAction SilentlyContinue).Source
 if (-not $Python) { $Python = (Get-Command py -ErrorAction Stop).Source }
 $TaskName = 'ee-bench-sim daily run'
 $Log = Join-Path $Project 'runs\daily.log'
-$Models = @('nvidia/nemotron-3-ultra-550b-a55b:free', 'google/gemma-4-31b-it:free')
+$Models = @('nvidia/nemotron-3-ultra-550b-a55b:free', 'nvidia/nemotron-3.5-lightning:free')
 
 Set-Location $Project
 $env:OPENROUTER_API_KEY = [Environment]::GetEnvironmentVariable('OPENROUTER_API_KEY', 'User')

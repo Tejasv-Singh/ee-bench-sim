@@ -9,7 +9,7 @@ quota can simply be started again the next day with the same command.
 Examples
   python -m eebench.harness.run --reference                      # reference solver, no API calls
   python -m eebench.harness.run --check-quota                    # show today's free-request allowance
-  python -m eebench.harness.run --models google/gemma-4-31b-it:free --seeds 0-4
+  python -m eebench.harness.run --models nvidia/nemotron-3.5-lightning:free --seeds 0-4
 """
 
 from __future__ import annotations
@@ -143,6 +143,7 @@ def main(argv=None) -> int:
             if (m, t, s, BENCH_VERSION) not in done]
     print(f"{len(todo)} episodes to run ({len(args.models) * len(args.tasks) * len(seeds) - len(todo)} already done)")
     unavailable: set[str] = set()
+    recorded = 0
     for i, (m, t, s) in enumerate(todo, 1):
         if m in unavailable:
             continue
@@ -150,7 +151,7 @@ def main(argv=None) -> int:
         try:
             rec = run_episode(client, m, v, cfg, limiter)
         except QuotaExhausted as e:
-            print(f"\nDaily free quota exhausted after {i - 1} new episodes. Re-run the same command later to "
+            print(f"\nDaily free quota exhausted after {recorded} new recorded episodes. Re-run the same command later to "
                   f"resume.\n  ({e})")
             return 3
         except ProviderError as e:
@@ -160,6 +161,7 @@ def main(argv=None) -> int:
                   f"of this session: {e}")
             continue
         append(args.out, rec)
+        recorded += 1
         print(f"[{i}/{len(todo)}] {m} {t} seed {s}: {rec['status']} tags={rec['tags']} "
               f"calls={rec['tool_calls_used']} requests={rec['usage']['requests']}")
         if rec["usage"].get("cost", 0.0) > 0:

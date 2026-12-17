@@ -88,7 +88,7 @@ def _create(client, limiter: RateLimiter, cfg: EpisodeConfig, **kwargs):
             last_err = RuntimeError(f"empty response: {getattr(resp, 'model_extra', resp)}")
         time.sleep(delay)
         delay = min(delay * 2, 120)
-    raise ProviderError(f"giving up after {cfg.max_retries} attempts: {last_err}")
+    raise ProviderError(f"giving up after {attempt + 1} attempts: {last_err}")
 
 
 def run_episode(client, model: str, variant: Variant, cfg: EpisodeConfig | None = None,
