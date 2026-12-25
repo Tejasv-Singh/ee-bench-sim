@@ -38,7 +38,7 @@ Then `python scripts/report.py` rebuilds `REPORT.md` from the logs in `runs/`.
 |---|---|---|---|
 | **T1 three-phase power** | Balanced wye or delta load on a 3-wire supply, PF lagging or leading | Total kW and PF (lag/lead) | √3 line/phase, ×3 per-phase/total, reading a line-to-line wattmeter channel's PF (θ±30°) as the load PF, PF sign |
 | **T2 per-unit across a transformer** | Source → Δ/Y transformer → feeder → load. You can reach only one side | Even seeds: feeder impedance in pu on a base stated on the *other* side. Odd seeds: load current on the *other* side | Referral with a instead of a², wrong base voltage (nameplate vs. transferred base), inverted ratio, Δ-Y winding ratio (√3·a) used as the line ratio, scalar voltage-drop subtraction |
-| **T3 bolted fault current** | LV bus behind an unknown Thevenin source (R + jX), with switchable calibrated resistor and reactor test loads | Symmetrical 3-phase fault current in kA | Source impedance treated as purely R or purely X, √3, nominal instead of measured prefault voltage |
+| **T3 bolted fault current** | LV bus behind an unknown Thevenin source (R + jX), with switchable calibrated resistor and reactor test loads | Symmetrical 3-phase fault current in kA | Source impedance treated as purely R or purely X, scalar voltage-drop subtraction, √3, nominal instead of measured prefault voltage |
 
 Each task has as many seeded variants as you want. The benchmark uses seeds 0–4 (Task 1 assigns wye/delta and lagging/leading by seed, so these five cover all four combinations; Task 2 alternates its two question types). The same seed always gives
 the same circuit, the same readings for the same sequence of calls, and the same score.
@@ -113,7 +113,7 @@ The match window is the tolerance, scaled to the trap value.
 | `pf_sign_convention` | PF magnitude right, lagging/leading wrong |
 | `line_angle_30deg` | A wattmeter channel's line-to-line PF (θ ± 30°) used as the load PF |
 | `ratio_inverted` | Divided by the voltage ratio instead of multiplying |
-| `voltage_drop_magnitude` | \|Z\| from (\|V_send\| − \|V_recv\|)/I instead of the phasor drop |
+| `voltage_drop_magnitude` | \|Z\| from (\|V_send\| − \|V_recv\|)/I instead of the phasor drop (in T3, R and X each from (E − \|V\|)/I) |
 | `thevenin_angle_ignored` | Source impedance treated as purely resistive or purely reactive |
 | `prefault_nominal_voltage` | Nominal voltage used instead of the measured open-circuit voltage |
 | `unit_prefix` | ≈ truth × 1000 or ÷ 1000 |

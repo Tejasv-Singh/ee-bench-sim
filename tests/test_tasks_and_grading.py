@@ -304,6 +304,18 @@ def test_t2_current_mistakes_are_tagged(tag, fn):
         assert tag_of(v, text, "load_current") == tag, seed
 
 
+def test_t3_scalar_drop_shortcut_never_passes():
+    """Taking R and X from scalar voltage drops must be wrong, and tagged, on every seed."""
+    for seed in range(100):
+        v = T3.generate(seed)
+        h = v.hidden
+        e, i_r, i_x = h["E_LN"], h["I_R"], h["I_X"]
+        z = math.hypot((e - i_r * h["R_L"]) / i_r, (e - i_x * h["X_L"]) / i_x)
+        text = json.dumps({"answers": {"fault_current": {"value": e / z / 1000, "unit": "kA"}}})
+        assert not grade_answer(v, text).passed, seed
+        assert tag_of(v, text, "fault_current") == "voltage_drop_magnitude", seed
+
+
 def test_t3_mistakes_are_tagged():
     for seed in range(40):
         v = T3.generate(seed)

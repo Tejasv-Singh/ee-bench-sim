@@ -156,6 +156,9 @@ class FaultCurrentTask(Task):
         if A > ar ** 2:
             cands.append(Trap("thevenin_angle_ignored", e / math.sqrt(A - ar ** 2) / 1000,
                               "source treated as purely reactive, resistor-bank data"))
+        scalar_z = math.hypot((e - vr) / abs(i_r), (e - vx) / abs(i_x))
+        cands.append(Trap("voltage_drop_magnitude", e / scalar_z / 1000,
+                          "R and X taken from scalar voltage drops (E - |V|)/I instead of phasor drops", True))
         cands.append(Trap("prefault_nominal_voltage", t * v_nom_ln / e,
                           "used the nominal voltage instead of the measured pre-fault (open-circuit) voltage"))
         traps = {"fault_current": cands + generic_traps(t)}
